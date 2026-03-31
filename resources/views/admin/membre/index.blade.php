@@ -5,10 +5,23 @@
     <div class="row">
         <div class="col-md-12 d-flex justify-content-between">
             <h3 class="fs-5 text-gray-700">Liste des membres</h3>
-            <a href="" class="btn btn-primary"><i class="fas fa-fw fa-plus"></i> Nouveau</a>
+            <a href="{{ route('membre.create')}}" class="btn btn-primary"><i class="fas fa-fw fa-plus"></i> Nouveau</a>
         </div>
     </div>
     <div class="row mt-4">
+        {{-- Notification enregistrement réussi --}}
+        @if (session('success'))
+        <div class="alert alert-success mb-4">
+            {{ session('success') }}
+        </div>
+        @endif
+        {{--Error notification--}}
+        @if (session('error'))
+        <div class="alert alert-danger mb-4">
+            {{ session('error') }}
+        </div>
+        @endif
+        {{-- Tableau d'affichage des membres --}}
         <table class="table table-striped">
             <thead>
                 <tr>
@@ -28,8 +41,15 @@
                     <td>{!! ($membre->statut == 0) ? '<span class="badge bg-success text-white">Actif</span>'
                         : '<span class="badge bg-danger text-white">Bloqué</span>' !!}</td>
                     <td>
-                        <a href="" class="btn btn-sm btn-warning text-white mr-2"><i class="fas fa-fw fa-edit"></i></a>
-                        <a href="" class="btn btn-sm btn-danger text-white mr-2"><i class="fas fa-fw fa-trash"></i></a>
+                        <a href="{{ route('membre.edit',['id' => $membre->id])}}"
+                            class="btn btn-sm btn-warning text-white mr-2"><i class="fas fa-fw fa-edit"></i></a>
+                        <form action="{{ route('membre.delete',['id' => $membre->id])}}" method="POST"
+                            onsubmit="return confirm('Voulez vous supprimer ?')">
+                            @method('DELETE')
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-danger text-white mr-2"><i
+                                    class="fas fa-fw fa-trash"></i></button>
+                        </form>
                         <a href="" class="btn btn-sm btn-secondary text-white"><i class="fas fa-fw fa-eye"></i></a>
                     </td>
                 </tr>
